@@ -6,6 +6,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Papyrus is a document processing pipeline built to learn Kubernetes, Celery, and Redis Streams. It ingests PDFs, parses them with PyMuPDF, then fans out to summarization and vectorization stages. Status is tracked in Postgres and visible via a Streamlit dashboard.
 
+## Kubernetes learning approach
+
+The `k8s/` directory contains phase-by-phase Kubernetes exercises. Each phase has a README explaining concepts and a hands-on section.
+
+**When working through a phase, do NOT just apply files automatically.** Instead:
+1. Explain what each file/concept does before running any command
+2. Show the user the command and explain what it does
+3. Let the user run it (or confirm before running)
+4. After each command, explain what the output means
+5. Ask before moving to the next step
+
+The goal is learning Kubernetes, not just getting resources applied. Treat each `kubectl` command as a teaching moment.
+
 ## First-time setup
 
 ```bash
