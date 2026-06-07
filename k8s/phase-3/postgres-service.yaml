@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres          # other pods reach postgres at "postgres:5432"
+spec:
+  clusterIP: None         # headless — no load balancing, DNS points to pod IP
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

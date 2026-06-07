@@ -1,0 +1,23 @@
+# PodDisruptionBudget — at least 1 API pod must stay up during voluntary disruptions
+# (node drain, cluster upgrade) — prevents taking everything offline at once
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: papyrus-api-pdb
+  namespace: papyrus
+spec:
+  minAvailable: 1         # at least 1 pod always running
+  selector:
+    matchLabels:
+      app: papyrus-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: papyrus-parser-pdb
+  namespace: papyrus
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: papyrus-parser

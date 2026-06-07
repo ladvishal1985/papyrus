@@ -1,0 +1,79 @@
+# Default values — override with values-dev.yaml or values-prod.yaml
+
+image:
+  repository: papyrus
+  tag: latest
+  pullPolicy: Never            # Never = use local image (minikube)
+
+api:
+  replicas: 2
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+parser:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+
+summarizer:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+vectorizer:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+dashboard:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+postgres:
+  storageSize: "2Gi"
+
+redis:
+  storageSize: "1Gi"
+
+minio:
+  storageSize: "5Gi"
+
+ingress:
+  enabled: true
+  host: papyrus.local
+  className: nginx
+
+config:
+  logLevel: INFO
+  parserBackend: pymupdf
+
+secrets:
+  postgresPassword: cGFweXJ1cw==       # base64 "papyrus"
+  minioAccessKey: bWluaW9hZG1pbg==     # base64 "minioadmin"
+  minioSecretKey: bWluaW9hZG1pbg==

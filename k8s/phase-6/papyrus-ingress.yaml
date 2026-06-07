@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: papyrus-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: papyrus.local           # add to /etc/hosts → minikube ip
+      http:
+        paths:
+          - path: /api(/|$)(.*)     # /api/* → FastAPI
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: papyrus-api-svc
+                port:
+                  number: 8000
+          - path: /()(.*)           # / → Streamlit dashboard
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: papyrus-dashboard-svc
+                port:
+                  number: 8501
+          - path: /minio(/|$)(.*)   # /minio/* → MinIO console
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: minio-console
+                port:
+                  number: 9001

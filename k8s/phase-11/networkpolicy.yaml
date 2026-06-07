@@ -1,0 +1,66 @@
+# Workers can only reach Redis and MinIO — not the public internet or other namespaces
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: papyrus-worker-policy
+  namespace: papyrus
+spec:
+  podSelector:
+    matchLabels:
+      role: worker          # applies to parser, summarizer, vectorizer
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []               # workers accept no inbound connections
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: redis
+      ports:
+        - port: 6379
+    - to:
+        - podSelector:
+            matchLabels:
+              app: minio
+      ports:
+        - port: 9000
+    - to:
+        - podSelector:
+            matchLabels:
+              app: postgres
+      ports:
+        - port: 5432
+    # Allow DNS resolution
+    - ports:
+        - port: 53
+          protocol: UDP
+---
+# API can reach Redis, MinIO, and Postgres — nothing else
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: papyrus-api-policy
+  namespace: papyrus
+spec:
+  podSelector:
+    matchLabels:
+      app: papyrus-api
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: redis
+    - to:
+        - podSelector:
+            matchLabels:
+              app: minio
+    - to:
+        - podSelector:
+            matchLabels:
+              app: postgres
+    - ports:
+        - port: 53
+          protocol: UDP

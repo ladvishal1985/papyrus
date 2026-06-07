@@ -1,0 +1,28 @@
+# Dev overrides — single replicas, smaller storage, local image
+api:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "300m"
+      memory: "256Mi"
+
+parser:
+  replicas: 1
+
+summarizer:
+  replicas: 1
+
+vectorizer:
+  replicas: 1
+
+postgres:
+  storageSize: "500Mi"
+
+redis:
+  storageSize: "200Mi"
+
+minio:
+  storageSize: "1Gi"

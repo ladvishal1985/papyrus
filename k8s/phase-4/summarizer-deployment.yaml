@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: papyrus-summarizer
+  labels:
+    app: papyrus-summarizer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: papyrus-summarizer
+  template:
+    metadata:
+      labels:
+        app: papyrus-summarizer
+    spec:
+      initContainers:
+        - name: wait-for-redis
+          image: busybox:1.36
+          command: ['sh', '-c', 'until nc -z redis 6379; do sleep 2; done']
+        - name: wait-for-minio
+          image: busybox:1.36
+          command: ['sh', '-c', 'until nc -z minio 9000; do sleep 2; done']
+        - name: wait-for-postgres
+          image: busybox:1.36
+          command: ['sh', '-c', 'until nc -z postgres 5432; do sleep 2; done']
+      containers:
+        - name: summarizer
+          image: papyrus:latest
+          imagePullPolicy: Never
+          command: ["python", "-m", "workers.summarizer"]
+          envFrom:
+            - configMapRef:
+                name: papyrus-config
+            - secretRef:
+                name: papyrus-secrets
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

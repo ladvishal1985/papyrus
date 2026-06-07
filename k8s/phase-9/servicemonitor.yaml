@@ -1,0 +1,16 @@
+# Tells Prometheus to scrape the Papyrus API's /metrics endpoint
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: papyrus-api-monitor
+  namespace: papyrus
+  labels:
+    release: kube-prometheus-stack   # must match the Prometheus selector
+spec:
+  selector:
+    matchLabels:
+      app: papyrus-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

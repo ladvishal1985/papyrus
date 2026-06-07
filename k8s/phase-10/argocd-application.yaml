@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: papyrus
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yourorg/papyrus   # replace with your repo URL
+    targetRevision: main
+    path: helm/papyrus
+    helm:
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: papyrus
+  syncPolicy:
+    automated:
+      prune: true          # delete resources removed from git
+      selfHeal: true       # revert manual kubectl changes
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: papyrus-api
+  labels:
+    app: papyrus-api
+spec:
+  replicas: 2                        # run 2 copies of the API
+  selector:
+    matchLabels:
+      app: papyrus-api               # Deployment manages Pods with this label
+  template:
+    metadata:
+      labels:
+        app: papyrus-api             # label applied to every Pod created
+    spec:
+      containers:
+        - name: api
+          image: papyrus:latest
+          imagePullPolicy: Never     # use local image, don't pull from Docker Hub
+          command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+          env:
+            # Hardcoded for Phase 1 — Phase 2 moves these to ConfigMap/Secret
+            - name: POSTGRES_HOST
+              value: "localhost"
+            - name: REDIS_HOST
+              value: "localhost"
+            - name: MINIO_ENDPOINT
+              value: "http://localhost:9000"
+            - name: LOG_LEVEL
+              value: "INFO"
+          readinessProbe:            # traffic only sent here when this passes
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:             # pod restarted if this fails
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

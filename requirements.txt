@@ -1,0 +1,35 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+
+# Task queue
+celery==5.4.0
+redis==5.2.1
+
+# Object storage
+boto3==1.35.72
+
+# PDF parsing — active backend
+PyMuPDF==1.24.14
+
+# PDF parsing — optional backends (install manually if switching)
+# docling==2.9.0   # needs ~4 GB RAM; see workers/parsers/docling_adapter.py
+
+# Dashboard
+streamlit==1.40.2
+
+# Validation / settings
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# Utilities
+structlog==24.4.0
+tenacity==9.0.0
+honcho==1.1.0

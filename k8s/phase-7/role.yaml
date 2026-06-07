@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: papyrus-api-role
+  namespace: papyrus
+rules:
+  # API pod can read its own ConfigMap and Secret
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list"]
+  # API pod can read pod info (useful for health checks in HA setups)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]

@@ -1,0 +1,14 @@
+# Namespace-level resource cap — prevents one namespace from starving others
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: papyrus-quota
+  namespace: papyrus
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    pods: "50"
+    persistentvolumeclaims: "10"

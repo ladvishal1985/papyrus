@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: papyrus
+  labels:
+    team: papyrus
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: papyrus-infra
+  labels:
+    team: papyrus
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    team: platform

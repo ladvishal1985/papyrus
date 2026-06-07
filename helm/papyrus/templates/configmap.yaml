@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: papyrus-config
+  labels:
+    {{- include "papyrus.labels" . | nindent 4 }}
+data:
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "papyrus"
+  POSTGRES_USER: "papyrus"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  MINIO_ENDPOINT: "http://minio:9000"
+  MINIO_BUCKET_RAW: "raw-uploads"
+  MINIO_BUCKET_PARSED: "parsed-docs"
+  MINIO_BUCKET_SUMMARIES: "summaries"
+  MINIO_BUCKET_VECTORS: "vectors"
+  CELERY_BROKER_URL: "redis://redis:6379/0"
+  CELERY_RESULT_BACKEND: "redis://redis:6379/1"
+  STREAM_PARSE: "docs:parse"
+  STREAM_SUMMARIZE: "docs:summarize"
+  STREAM_VECTORIZE: "docs:vectorize"
+  CONSUMER_GROUP_PARSER: "parser-workers"
+  CONSUMER_GROUP_SUMMARIZER: "summarize-workers"
+  CONSUMER_GROUP_VECTORIZER: "vectorize-workers"
+  STREAM_BLOCK_MS: "5000"
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  PARSER_BACKEND: {{ .Values.config.parserBackend | quote }}
+  API_URL: "http://papyrus-api-svc:8000"

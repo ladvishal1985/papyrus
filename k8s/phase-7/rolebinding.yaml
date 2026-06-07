@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: papyrus-api-rolebinding
+  namespace: papyrus
+subjects:
+  - kind: ServiceAccount
+    name: papyrus-api
+    namespace: papyrus
+roleRef:
+  kind: Role
+  apiGroup: rbac.authorization.k8s.io
+  name: papyrus-api-role
